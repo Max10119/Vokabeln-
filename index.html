@@ -409,6 +409,9 @@ function webDictation(){
 dict = webDictation();
 if(dict){ wireDictation(); $("micNote").hidden = true; }
 else noMic("Sprechen geht in diesem Browser nicht. Öffne die Seite in Chrome oder Edge, dann geht es mit Mikrofon. Du kannst die Antwort auch eintippen.");
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
